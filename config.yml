@@ -1,0 +1,137 @@
+# Settings for the dashboard. You can change these here, or on the site's
+# Settings page, which has a map for picking places and writes this file for you.
+# After a change is saved to GitHub, the site rebuilds in a couple of minutes and
+# the home computer fetches anything new (such as pictures of a new place)
+# within about 15 minutes.
+
+title: The Evening Pier
+
+# When the home computer fetches new data each day (24-hour clock).
+refresh:
+  time: "05:30"
+  timezone: America/New_York
+
+look:
+  roundness: 32 # corner size in pixels
+  background: "#A97EEF"
+
+# Cards on the Home page, in order. Delete a line to hide a card and its tab.
+widgets:
+  - satellite
+  - weather
+  - photos
+  - ocean-heat
+  - ships
+  - news
+
+# Satellite places. Coordinates are in decimal degrees: north and east are
+# positive, south and west are negative.
+#   id           short name used for folders; leave it alone once it has pictures
+#   width_km     how much ground the picture covers from left to right
+#   cloud_limit  skip pictures with more cloud than this percentage
+places:
+  - id: vadravadra
+    name: Vadravadra, Gau
+    latitude: -18.101
+    longitude: 179.346
+    width_km: 7.6
+    cloud_limit: 13
+    about: The southern end of Gau, with Vadravadra on the southeast shore beside the deep blue pool in the reef.
+  - id: morningside-heights
+    name: Morningside Heights
+    latitude: 40.797
+    longitude: -73.968
+    width_km: 6.4
+    about: The Hudson on the left, Central Park in the middle, the Upper West Side between them.
+  - id: key-biscayne
+    name: Key Biscayne
+    latitude: 25.697
+    longitude: -80.166
+    width_km: 10.4
+    about: The whole island and the shallow seagrass flats around it.
+  - id: monterey-bay
+    name: Monterey Bay
+    latitude: 36.622
+    longitude: -121.9
+    width_km: 8
+    about: Pacific Grove, Cannery Row and the aquarium, with the bay to the north.
+
+satellite:
+  history_years: 5 # one picture a month is filled in this far back
+
+weather:
+  name: New York City
+  latitude: 40.8
+  longitude: -73.966
+  units: us # us (°F, mph, inches) or metric (°C, km/h, mm)
+
+photos:
+  per_day: 2
+  # Openly licensed photos from Wikimedia Commons, shown from Commons with credit.
+  commons_searches:
+    - 'haswbstatement:P6731=Q63348049 deepcategory:"Microscopic images"'
+    - 'haswbstatement:P6731=Q63348069 deepcategory:"Microscopic images"'
+  skip_words: [cheetah] # a few files there are in the wrong category
+  # Instagram accounts and posts, shown with Instagram's own embed.
+  instagram_accounts:
+    - nikonsmallworld
+  instagram_posts: []
+  # Photos you choose yourself. They go to the front of the line. Example:
+  #  - title: Name of the photo
+  #    artist: Who took it
+  #    page: https://example.org/the-photo-page
+  #    image: https://example.org/the-photo.jpg
+  picks: []
+
+ships:
+  # YouTube channel IDs for each ship's live video and recent dives.
+  - id: nautilus
+    name: Nautilus
+    about: Ocean Exploration Trust's ship, streaming dives with the robot Hercules.
+    youtube_channel: UC1KOOWHthbQVXH2kZue3_xA
+    website: https://nautiluslive.org
+  - id: okeanos
+    name: Okeanos Explorer
+    about: NOAA's exploration ship, streaming dives with the robot Deep Discoverer.
+    youtube_channel: UCe_3CoEeinvPMze2u_aENBg
+    website: https://oceanexplorer.noaa.gov/expeditions/
+
+# Expeditions to add by hand, or to correct. The code replaces a found
+# expedition that has the same one. Example:
+#  - ship: nautilus
+#    code: NA183
+#    name: Name of the expedition
+#    start: 2027-05-01
+#    end: 2027-05-20
+#    dives: true
+extra_expeditions: []
+
+# Regions listed under the ocean heat map: [west, east, south, north].
+ocean_heat_regions:
+  Great Barrier Reef: [142, 155, -24, -10]
+  Coral Triangle: [115, 140, -10, 12]
+  Fiji and Tonga: [174, -172, -24, -14]
+  Hawaii: [-162, -153, 18, 24]
+  Caribbean: [-85, -60, 10, 22]
+  Florida and Bahamas: [-83, -73, 21, 28]
+  Red Sea: [33, 43, 13, 28]
+  Maldives: [70, 76, -2, 9]
+  East Africa and Madagascar: [38, 52, -26, -3]
+  Persian Gulf: [48, 56, 24, 30]
+  Galapagos: [-94, -87, -4, 4]
+  Southern Japan: [122, 132, 23, 31]
+  Tahiti: [-155, -144, -22, -12]
+  Western Australia: [110, 120, -26, -14]
+  Gulf of Mexico: [-98, -83, 19, 30]
+
+news:
+  keep_days: 30
+  feeds:
+    - name: Mongabay
+      url: https://news.mongabay.com/feed/?s&type=post&topic=oceans
+    - name: Smithsonian
+      url: https://www.smithsonianmag.com/rss/tag/oceans/
+    - name: NOAA
+      url: https://oceanservice.noaa.gov/rss/nosnewsbriefs.xml
+  # Stories with any of these words are left out, to keep the page cheerful.
+  skip_words: [deaths, dead, dies, died, killed, kills, murder, war, lawsuit, obituary, webinar, funding, pollution, alarmed, crisis, shortage, record low]

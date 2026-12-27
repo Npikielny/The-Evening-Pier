@@ -1,0 +1,64 @@
+[
+ {
+  "folder": "aerial/morningside-heights",
+  "latitude": 40.8129,
+  "longitude": -73.964,
+  "width_km": 1.2,
+  "about": "Riverside Park, Grant's Tomb and Riverside Church, with the top of Columbia's campus at the bottom edge.",
+  "note": "Aerial photos, every few years",
+  "pictures": [
+   {
+    "date": "2020",
+    "file": "2020.webp"
+   },
+   {
+    "date": "2025",
+    "file": "2025.webp"
+   }
+  ]
+ },
+ {
+  "folder": "aerial/key-biscayne",
+  "latitude": 25.671,
+  "longitude": -80.1585,
+  "width_km": 1.8,
+  "about": "Cape Florida, at the southern tip of the island, with the lighthouse beach on the right.",
+  "note": "Aerial photos, about once a year",
+  "pictures": [
+   {
+    "date": "2023",
+    "file": "2023.webp"
+   },
+   {
+    "date": "2024",
+    "file": "2024.webp"
+   },
+   {
+    "date": "2025",
+    "file": "2025.webp"
+   },
+   {
+    "date": "2026",
+    "file": "2026.webp"
+   }
+  ]
+ },
+ {
+  "folder": "aerial/monterey-bay",
+  "latitude": 36.6176,
+  "longitude": -121.9025,
+  "width_km": 1.2,
+  "about": "Cannery Row and the aquarium. The dark patches offshore are kelp.",
+  "note": "Aerial photos, every few years",
+  "pictures": [
+   {
+    "date": "2023",
+    "file": "2023.webp"
+   },
+   {
+    "date": "2026",
+    "file": "2026.webp"
+   }
+  ]
+ }
+]

@@ -1,0 +1,365 @@
+{
+ "map": {
+  "west": 30,
+  "south": -60,
+  "north": 65
+ },
+ "regions": {
+  "Great Barrier Reef": [
+   142,
+   155,
+   -24,
+   -10
+  ],
+  "Coral Triangle": [
+   115,
+   140,
+   -10,
+   12
+  ],
+  "Fiji and Tonga": [
+   174,
+   -172,
+   -24,
+   -14
+  ],
+  "Hawaii": [
+   -162,
+   -153,
+   18,
+   24
+  ],
+  "Caribbean": [
+   -85,
+   -60,
+   10,
+   22
+  ],
+  "Florida and Bahamas": [
+   -83,
+   -73,
+   21,
+   28
+  ],
+  "Red Sea": [
+   33,
+   43,
+   13,
+   28
+  ],
+  "Maldives": [
+   70,
+   76,
+   -2,
+   9
+  ],
+  "East Africa and Madagascar": [
+   38,
+   52,
+   -26,
+   -3
+  ],
+  "Persian Gulf": [
+   48,
+   56,
+   24,
+   30
+  ],
+  "Galapagos": [
+   -94,
+   -87,
+   -4,
+   4
+  ],
+  "Southern Japan": [
+   122,
+   132,
+   23,
+   31
+  ],
+  "Tahiti": [
+   -155,
+   -144,
+   -22,
+   -12
+  ],
+  "Western Australia": [
+   110,
+   120,
+   -26,
+   -14
+  ],
+  "Gulf of Mexico": [
+   -98,
+   -83,
+   19,
+   30
+  ]
+ },
+ "dates": [
+  {
+   "date": "2026-01-31",
+   "file": "2026-01-31.webp",
+   "regions_key": "19f6423f",
+   "regions": {
+    "Great Barrier Reef": 0.2,
+    "Coral Triangle": 1.2,
+    "Fiji and Tonga": 2.4,
+    "Hawaii": 1.9,
+    "Caribbean": 1.6,
+    "Florida and Bahamas": 0.5,
+    "Red Sea": 1.0,
+    "Maldives": 1.1,
+    "East Africa and Madagascar": 0.1,
+    "Persian Gulf": -0.4,
+    "Galapagos": 0.2,
+    "Southern Japan": 0.6,
+    "Tahiti": 0.5,
+    "Western Australia": 0.3,
+    "Gulf of Mexico": 1.0
+   }
+  },
+  {
+   "date": "2026-02-28",
+   "file": "2026-02-28.webp",
+   "regions_key": "19f6423f",
+   "regions": {
+    "Great Barrier Reef": 1.6,
+    "Coral Triangle": 1.0,
+    "Fiji and Tonga": 2.1,
+    "Hawaii": 0.7,
+    "Caribbean": 1.1,
+    "Florida and Bahamas": 0.3,
+    "Red Sea": 1.0,
+    "Maldives": 0.8,
+    "East Africa and Madagascar": 1.6,
+    "Persian Gulf": 2.1,
+    "Galapagos": 1.4,
+    "Southern Japan": 2.1,
+    "Tahiti": 1.5,
+    "Western Australia": -0.4,
+    "Gulf of Mexico": 1.4
+   }
+  },
+  {
+   "date": "2026-03-31",
+   "file": "2026-03-31.webp",
+   "regions_key": "19f6423f",
+   "regions": {
+    "Great Barrier Reef": 1.0,
+    "Coral Triangle": 0.4,
+    "Fiji and Tonga": 1.8,
+    "Hawaii": 0.4,
+    "Caribbean": 0.8,
+    "Florida and Bahamas": 0.7,
+    "Red Sea": 0.4,
+    "Maldives": 1.0,
+    "East Africa and Madagascar": 1.7,
+    "Persian Gulf": 0.8,
+    "Galapagos": 1.1,
+    "Southern Japan": 1.6,
+    "Tahiti": 0.7,
+    "Western Australia": -0.7,
+    "Gulf of Mexico": 1.6
+   }
+  },
+  {
+   "date": "2026-04-30",
+   "file": "2026-04-30.webp",
+   "regions_key": "19f6423f",
+   "regions": {
+    "Great Barrier Reef": -0.1,
+    "Coral Triangle": 0.8,
+    "Fiji and Tonga": 1.9,
+    "Hawaii": 1.4,
+    "Caribbean": 2.0,
+    "Florida and Bahamas": 1.3,
+    "Red Sea": -0.5,
+    "Maldives": 1.7,
+    "East Africa and Madagascar": 1.7,
+    "Persian Gulf": -0.5,
+    "Galapagos": 3.1,
+    "Southern Japan": 0.7,
+    "Tahiti": 1.3,
+    "Western Australia": 0.3,
+    "Gulf of Mexico": 2.3
+   }
+  },
+  {
+   "date": "2026-05-31",
+   "file": "2026-05-31.webp",
+   "regions_key": "19f6423f",
+   "regions": {
+    "Great Barrier Reef": 0.8,
+    "Coral Triangle": 0.7,
+    "Fiji and Tonga": 0.9,
+    "Hawaii": 0.3,
+    "Caribbean": 1.1,
+    "Florida and Bahamas": 2.5,
+    "Red Sea": -0.4,
+    "Maldives": 0.9,
+    "East Africa and Madagascar": 1.5,
+    "Persian Gulf": -0.5,
+    "Galapagos": 4.1,
+    "Southern Japan": 1.5,
+    "Tahiti": 1.2,
+    "Western Australia": 0.2,
+    "Gulf of Mexico": 2.0
+   }
+  },
+  {
+   "date": "2026-06-30",
+   "file": "2026-06-30.webp",
+   "regions_key": "19f6423f",
+   "regions": {
+    "Great Barrier Reef": 0.5,
+    "Coral Triangle": 1.0,
+    "Fiji and Tonga": -0.1,
+    "Hawaii": 1.2,
+    "Caribbean": 1.0,
+    "Florida and Bahamas": 2.9,
+    "Red Sea": -0.4,
+    "Maldives": 1.0,
+    "East Africa and Madagascar": 1.3,
+    "Persian Gulf": 1.1,
+    "Galapagos": 5.0,
+    "Southern Japan": 0.6,
+    "Tahiti": 0.6,
+    "Western Australia": 0.2,
+    "Gulf of Mexico": 1.9
+   }
+  },
+  {
+   "date": "2026-07-31",
+   "file": "2026-07-31.webp",
+   "regions_key": "19f6423f",
+   "regions": {
+    "Great Barrier Reef": 0.2,
+    "Coral Triangle": 0.4,
+    "Fiji and Tonga": -0.5,
+    "Hawaii": 1.1,
+    "Caribbean": 1.1,
+    "Florida and Bahamas": 2.2,
+    "Red Sea": 0.7,
+    "Maldives": 1.5,
+    "East Africa and Madagascar": 1.2,
+    "Persian Gulf": 2.7,
+    "Galapagos": 6.5,
+    "Southern Japan": 2.6,
+    "Tahiti": 0.6,
+    "Western Australia": 0.1,
+    "Gulf of Mexico": 2.1
+   }
+  },
+  {
+   "date": "2026-08-31",
+   "file": "2026-08-31.webp",
+   "regions_key": "19f6423f",
+   "regions": {
+    "Great Barrier Reef": -0.1,
+    "Coral Triangle": 0.1,
+    "Fiji and Tonga": -0.9,
+    "Hawaii": 1.1,
+    "Caribbean": 1.5,
+    "Florida and Bahamas": 2.1,
+    "Red Sea": 0.8,
+    "Maldives": 2.0,
+    "East Africa and Madagascar": 1.3,
+    "Persian Gulf": 3.6,
+    "Galapagos": 6.7,
+    "Southern Japan": 0.0,
+    "Tahiti": -0.2,
+    "Western Australia": 1.0,
+    "Gulf of Mexico": 2.7
+   }
+  },
+  {
+   "date": "2026-09-30",
+   "file": "2026-09-30.webp",
+   "regions_key": "19f6423f",
+   "regions": {
+    "Great Barrier Reef": -0.9,
+    "Coral Triangle": 0.2,
+    "Fiji and Tonga": -1.6,
+    "Hawaii": 0.8,
+    "Caribbean": 1.8,
+    "Florida and Bahamas": 2.2,
+    "Red Sea": 1.4,
+    "Maldives": 2.4,
+    "East Africa and Madagascar": 1.0,
+    "Persian Gulf": 3.0,
+    "Galapagos": 7.9,
+    "Southern Japan": 2.4,
+    "Tahiti": 0.0,
+    "Western Australia": 1.8,
+    "Gulf of Mexico": 3.2
+   }
+  },
+  {
+   "date": "2026-10-31",
+   "file": "2026-10-31.webp",
+   "regions_key": "19f6423f",
+   "regions": {
+    "Great Barrier Reef": 0.4,
+    "Coral Triangle": 0.9,
+    "Fiji and Tonga": -0.9,
+    "Hawaii": 1.3,
+    "Caribbean": 2.1,
+    "Florida and Bahamas": 2.0,
+    "Red Sea": 1.3,
+    "Maldives": 3.0,
+    "East Africa and Madagascar": 1.7,
+    "Persian Gulf": 3.7,
+    "Galapagos": 8.4,
+    "Southern Japan": 1.8,
+    "Tahiti": -1.0,
+    "Western Australia": -0.6,
+    "Gulf of Mexico": 1.6
+   }
+  },
+  {
+   "date": "2026-11-30",
+   "file": "2026-11-30.webp",
+   "regions_key": "19f6423f",
+   "regions": {
+    "Great Barrier Reef": 2.2,
+    "Coral Triangle": 1.7,
+    "Fiji and Tonga": -1.0,
+    "Hawaii": 0.8,
+    "Caribbean": 2.4,
+    "Florida and Bahamas": 1.6,
+    "Red Sea": 1.8,
+    "Maldives": 2.9,
+    "East Africa and Madagascar": 2.0,
+    "Persian Gulf": 2.2,
+    "Galapagos": 10.3,
+    "Southern Japan": 1.1,
+    "Tahiti": -0.7,
+    "Western Australia": 0.2,
+    "Gulf of Mexico": 1.1
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "file": "2026-12-21.webp",
+   "regions_key": "19f6423f",
+   "regions": {
+    "Great Barrier Reef": 1.9,
+    "Coral Triangle": 1.8,
+    "Fiji and Tonga": -0.9,
+    "Hawaii": 0.2,
+    "Caribbean": 2.6,
+    "Florida and Bahamas": 2.2,
+    "Red Sea": 1.7,
+    "Maldives": 2.0,
+    "East Africa and Madagascar": 2.5,
+    "Persian Gulf": 0.3,
+    "Galapagos": 9.0,
+    "Southern Japan": 2.5,
+    "Tahiti": -1.5,
+    "Western Australia": 0.9,
+    "Gulf of Mexico": 1.3
+   }
+  }
+ ]
+}
