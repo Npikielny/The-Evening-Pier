@@ -12,8 +12,8 @@ refresh:
   timezone: America/New_York
 
 look:
-  roundness: 32 # corner size in pixels
-  background: "#A97EEF"
+  roundness: 16
+  background: "#0f1024"
 
 # Cards on the Home page, in order. Delete a line to hide a card and its tab.
 widgets:
@@ -32,10 +32,10 @@ widgets:
 places:
   - id: vadravadra
     name: Vadravadra, Gau
-    latitude: -18.101
-    longitude: 179.346
-    width_km: 7.6
-    cloud_limit: 13
+    latitude: -18.108
+    longitude: 179.36
+    width_km: 5.4
+    cloud_limit: 40
     about: The southern end of Gau, with Vadravadra on the southeast shore beside the deep blue pool in the reef.
   - id: morningside-heights
     name: Morningside Heights
@@ -45,16 +45,18 @@ places:
     about: The Hudson on the left, Central Park in the middle, the Upper West Side between them.
   - id: key-biscayne
     name: Key Biscayne
-    latitude: 25.697
+    latitude: 25.72
     longitude: -80.166
-    width_km: 10.4
+    width_km: 7
     about: The whole island and the shallow seagrass flats around it.
+    cloud_limit: 40
   - id: monterey-bay
     name: Monterey Bay
-    latitude: 36.622
-    longitude: -121.9
+    latitude: 36.625
+    longitude: -121.89
     width_km: 8
     about: Pacific Grove, Cannery Row and the aquarium, with the bay to the north.
+    cloud_limit: 40
 
 satellite:
   history_years: 5 # one picture a month is filled in this far back
