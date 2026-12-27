@@ -3,18 +3,25 @@ from __future__ import annotations
 
 import json
 import os
+import ssl
 import tempfile
 import time
 import urllib.error
 import urllib.request
 from pathlib import Path
 
+import certifi
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = Path(os.environ.get("DASHBOARD_DATA", ROOT / "data"))
 # Deliberately generic: it goes to every site we read from.
 USER_AGENT = "daily-ocean-dashboard/1.0 (personal, non-commercial; one visit a day)"
+
+
+# Python from python.org on a Mac comes without a list of trusted certificates.
+SECURE = ssl.create_default_context()
+SECURE.load_verify_locations(certifi.where())
 
 
 class FetchError(Exception):
@@ -33,7 +40,7 @@ def get(url: str, timeout: int = 30, tries: int = 3) -> bytes:
     for attempt in range(tries):
         try:
             request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-            with urllib.request.urlopen(request, timeout=timeout) as reply:
+            with urllib.request.urlopen(request, timeout=timeout, context=SECURE) as reply:
                 return reply.read()
         except urllib.error.HTTPError as error:
             if error.code < 500 and error.code != 429:

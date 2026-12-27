@@ -4,6 +4,8 @@
 #   ./install.sh               set up, or repair an earlier setup
 #   ./install.sh --take-over   make this the computer that refreshes, instead of another one
 #   ./install.sh --uninstall   stop refreshing from this computer
+#
+# To refresh by hand from a computer that is not always on, use ./refresh.sh.
 set -euo pipefail
 cd "$(dirname "$0")"
 here=$(pwd -P)
@@ -31,18 +33,20 @@ uninstall() {
 }
 
 take_over=no
+by_hand=no
 case "${1:-}" in
   "") ;;
   --take-over) take_over=yes ;;
   --uninstall) uninstall; exit 0 ;;
+  --by-hand) by_hand=yes ;; # how refresh.sh starts this
   *) stop "Use --take-over, --uninstall, or nothing." ;;
 esac
 
 [ "$(id -u)" -ne 0 ] || stop "Please run this as yourself, without sudo."
 case "$system" in
-  Linux) command -v systemctl >/dev/null || stop "This Linux does not use systemd, which runs the daily timer." ;;
+  Linux) [ "$by_hand" = yes ] || command -v systemctl >/dev/null || stop "This Linux does not use systemd, which runs the daily timer." ;;
   Darwin)
-    case "$here" in "$HOME/Documents"*|"$HOME/Desktop"*|"$HOME/Downloads"*)
+    [ "$by_hand" = yes ] || case "$here" in "$HOME/Documents"*|"$HOME/Desktop"*|"$HOME/Downloads"*)
       stop "macOS keeps background jobs out of this folder. Move the project to your home folder, for example $HOME/the-evening-pier, and run this again." ;;
     esac ;;
   *) stop "This works on Linux and Mac only." ;;
@@ -71,27 +75,37 @@ say "Installing what the refresh needs…"
 origin=$(git config --get remote.origin.url)
 repository=$(printf '%s' "$origin" | sed -E 's#^(https://([^@/]*@)?github\.com/|git@github\.com:|ssh://git@github\.com/)##; s#/$##; s#\.git$##')
 [[ "$repository" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]] || stop "The project's address is not on GitHub: $origin"
-if [ ! -f "$key" ]; then
-  mkdir -p "$(dirname "$key")"
-  chmod 700 "$(dirname "$key")"
-  ssh-keygen -q -t ed25519 -N "" -C "$name" -f "$key"
+can_push() { GIT_TERMINAL_PROMPT=0 git push --dry-run --quiet origin HEAD:refs/heads/setup-check 2>/dev/null; }
+use_key() {
+  git config core.sshCommand "ssh -i '$key' -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
+  git remote set-url origin "https://github.com/$repository.git"
+  git remote set-url --push origin "git@github.com:$repository.git"
+}
+git config user.name >/dev/null || git config user.name Dashboard
+git config user.email >/dev/null || git config user.email dashboard@localhost
+# By hand, use the GitHub sign-in this computer already has, if there is one.
+if [ "$by_hand" = no ] || ! can_push; then
+  if [ ! -f "$key" ]; then
+    mkdir -p "$(dirname "$key")"
+    chmod 700 "$(dirname "$key")"
+    ssh-keygen -q -t ed25519 -N "" -C "$name" -f "$key"
+  fi
+  use_key
+  until can_push; do
+    say "Let this computer update the repository:"
+    echo "  1. Open https://github.com/$repository/settings/keys/new"
+    echo "  2. Title: $name"
+    echo "  3. Key: $(cat "$key.pub")"
+    echo "  4. Tick \"Allow write access\", then press \"Add key\""
+    [ -t 0 ] || stop "Run this again in a terminal once the key is added."
+    read -r -p "Press Enter when that is done. "
+  done
 fi
-git config user.name Dashboard
-git config user.email dashboard@localhost
-git config core.sshCommand "ssh -i '$key' -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
-git remote set-url origin "https://github.com/$repository.git"
-git remote set-url --push origin "git@github.com:$repository.git"
 
-can_push() { git push --dry-run --quiet origin HEAD:refs/heads/setup-check 2>/dev/null; }
-until can_push; do
-  say "Let this computer update the repository:"
-  echo "  1. Open https://github.com/$repository/settings/keys/new"
-  echo "  2. Title: $name"
-  echo "  3. Key: $(cat "$key.pub")"
-  echo "  4. Tick \"Allow write access\", then press \"Add key\""
-  [ -t 0 ] || stop "Run ./install.sh again in a terminal once the key is added."
-  read -r -p "Press Enter when that is done. "
-done
+if [ "$by_hand" = yes ]; then
+  say "Refreshing. This usually takes a minute or two…"
+  exec .venv/bin/python -m fetchers.run --by-hand
+fi
 
 # Exactly one computer refreshes, so two never overwrite each other.
 git pull --quiet --rebase --autostash

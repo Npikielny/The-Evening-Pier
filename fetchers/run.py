@@ -4,6 +4,7 @@
   python -m fetchers.run --if-due    do nothing unless a refresh is due (the timer uses this)
   python -m fetchers.run --only news refresh one widget
   python -m fetchers.run --no-push   keep the results on this computer
+  python -m fetchers.run --by-hand   allowed on any computer until an always-on one is set up
 """
 from __future__ import annotations
 
@@ -96,10 +97,12 @@ def refresh(jobs: list[str]) -> list[str]:
     return failed
 
 
-def is_refresher() -> bool:
-    """Only the computer named in data/refresher.json may publish."""
+def is_refresher(by_hand: bool = False) -> bool:
+    """Only the computer named in data/refresher.json may publish, once one is named."""
     mine = LOCAL / "computer-id"
     named = read_json("refresher.json", {}).get("id")
+    if by_hand and not named:
+        return True
     return mine.exists() and mine.read_text().strip() == named
 
 
@@ -127,7 +130,7 @@ def publish() -> None:
         return
     for attempt in range(3):
         if git("push", "--quiet", check=attempt == 2).returncode == 0:
-            return say("sent to GitHub")
+            return say("sent to GitHub. The website updates in a couple of minutes.")
         git("pull", "--rebase", "--autostash", "--quiet")
 
 
@@ -136,6 +139,7 @@ def main() -> int:
     parser.add_argument("--if-due", action="store_true")
     parser.add_argument("--only", choices=JOBS)
     parser.add_argument("--no-push", action="store_true")
+    parser.add_argument("--by-hand", action="store_true")
     parser.add_argument("--synced", action="store_true", help=argparse.SUPPRESS)
     options = parser.parse_args()
 
@@ -150,8 +154,10 @@ def main() -> int:
     if not options.no_push:
         if not options.synced:
             sync([a for a in sys.argv[1:] if a != "--synced"])
-        if not is_refresher():
-            say("another computer does the refreshing. Run ./install.sh --take-over to use this one.")
+        if not is_refresher(options.by_hand):
+            say("your always-on computer does the refreshing, so there is nothing to do here. "
+                "To use this one instead, run ./install.sh --take-over"
+                if read_json("refresher.json", {}).get("id") else "run ./install.sh first, or use ./refresh.sh")
             return 0
 
     settings, now = file_hash(ROOT / "config.yml"), datetime.now(timezone.utc)

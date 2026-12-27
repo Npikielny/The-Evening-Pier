@@ -217,3 +217,13 @@ def test_alert(tmp_path: Path):
     assert status(5, 30) == []
     assert "news last updated" in status(5, 72)[0]
     assert "home computer" in status(60, 60)[0]
+
+
+def test_by_hand_only_until_an_always_on_computer_is_named(tmp_path, monkeypatch):
+    monkeypatch.setattr(common, "DATA", tmp_path / "data")
+    monkeypatch.setattr(run, "LOCAL", tmp_path)
+    assert run.is_refresher(by_hand=True) and not run.is_refresher()
+    common.write_json("refresher.json", {"id": "abc"})
+    assert not run.is_refresher(by_hand=True)
+    (tmp_path / "computer-id").write_text("abc\n")
+    assert run.is_refresher() and run.is_refresher(by_hand=True)

@@ -27,6 +27,10 @@ You can also edit [`config.yml`](config.yml) directly. Everything adjustable is 
    It needs git and Python 3.10 or newer, and asks you to add one key on GitHub. That key can change
    this repository and nothing else. Keep settings changes on GitHub rather than in this folder.
 
+No always-on computer yet? On any Linux or Mac computer, clone the project the same way and run
+`./refresh.sh` whenever you want fresh data. It refreshes once and installs no timer. Once an always-on
+computer is set up, `./refresh.sh` steps aside.
+
 The refresh runs at the time in `config.yml`. If the computer was off, it catches up afterwards.
 
 | To | Run |
